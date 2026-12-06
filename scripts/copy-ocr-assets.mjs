@@ -25,9 +25,11 @@ for (const file of ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.j
   copyFileSync(source, join(runtimeOutput, file));
 }
 
-// Transformers.js bundles its own ONNX Runtime build, so it needs its own wasm
-// files (not the ones above). They sit in ort-tfjs/ and replace the jsDelivr default.
-const tfjsDist = join(root, 'node_modules', '@huggingface', 'transformers', 'dist');
+// Transformers.js ships its own pinned ONNX Runtime build, so it needs its own wasm
+// files (not the ones above). Version 4 no longer puts them in its own dist folder;
+// they come from the onnxruntime-web copy nested inside the package. They sit in
+// ort-tfjs/ and replace the jsDelivr default.
+const tfjsDist = join(root, 'node_modules', '@huggingface', 'transformers', 'node_modules', 'onnxruntime-web', 'dist');
 const tfjsOutput = join(root, 'public', 'ort-tfjs');
 mkdirSync(tfjsOutput, { recursive: true });
 for (const file of ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm']) {

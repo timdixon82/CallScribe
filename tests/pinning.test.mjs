@@ -46,6 +46,15 @@ test('both Transformers.js workers use the local ONNX Runtime folder, not a CDN'
   assert.match(await read('../scripts/copy-ocr-assets.mjs'), /ort-wasm-simd-threaded\.jsep\.wasm/);
 });
 
+test('every ONNX Runtime file the Transformers.js bundle can request is copied to ort-tfjs', async () => {
+  const bundle = await read('../node_modules/@huggingface/transformers/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs');
+  const requested = new Set(bundle.match(/ort-wasm-simd-threaded[a-z.]*\.(?:mjs|wasm)/g));
+  assert.ok(requested.has('ort-wasm-simd-threaded.asyncify.mjs') && requested.has('ort-wasm-simd-threaded.asyncify.wasm'));
+  const script = await read('../scripts/copy-ocr-assets.mjs');
+  const copied = script.slice(script.indexOf('const tfjsFiles'));
+  for (const file of requested) assert.ok(copied.split('\n')[0].includes(`'${file}'`), `${file} is not copied to ort-tfjs`);
+});
+
 test('WebLLM app config lists only the two pinned models with commit-pinned URLs', () => {
   const prebuilt = { useIndexedDBCache: false, model_list: ['Qwen3-0.6B-q4f16_1-MLC', 'Qwen3-4B-q4f16_1-MLC', 'Other'].map((id) => ({ model_id: id, model: `https://huggingface.co/mlc-ai/${id}`, model_lib: 'x', vram_required_MB: 1 })) };
   const config = pinnedAppConfig(prebuilt);

@@ -28,14 +28,20 @@ for (const file of ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.j
 // Transformers.js ships its own pinned ONNX Runtime build, so it needs its own wasm
 // files (not the ones above). Version 4 no longer puts them in its own dist folder;
 // they come from the onnxruntime-web copy nested inside the package. They sit in
-// ort-tfjs/ and replace the jsDelivr default.
+// ort-tfjs/ and replace the jsDelivr default. Transformers.js imports the
+// onnxruntime-web/webgpu bundle, which requests only the asyncify build, for both the
+// WebGPU and the CPU/WASM paths (tests/pinning.test.mjs reads the bundle to confirm).
+// The jsep build is not requested there, so it is not copied here.
 const tfjsDist = join(root, 'node_modules', '@huggingface', 'transformers', 'node_modules', 'onnxruntime-web', 'dist');
 const tfjsOutput = join(root, 'public', 'ort-tfjs');
+rmSync(tfjsOutput, { recursive: true, force: true });
 mkdirSync(tfjsOutput, { recursive: true });
-for (const file of ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm']) {
+const tfjsFiles = ['ort-wasm-simd-threaded.asyncify.mjs', 'ort-wasm-simd-threaded.asyncify.wasm'];
+for (const file of tfjsFiles) {
   const source = join(tfjsDist, file);
   if (!existsSync(source)) throw new Error(`Missing Transformers.js runtime file: ${source}`);
   copyFileSync(source, join(tfjsOutput, file));
 }
+for (const file of tfjsFiles) if (!existsSync(join(tfjsOutput, file))) throw new Error(`Not copied to ort-tfjs: ${file}`);
 
 console.log('Copied local PaddleOCR and ONNX Runtime assets.');

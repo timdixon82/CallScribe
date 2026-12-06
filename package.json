@@ -18,11 +18,11 @@
     "@gutenye/ocr-browser": "^1.4.9",
     "@huggingface/transformers": "^4.3.2",
     "@mlc-ai/web-llm": "^0.2.89",
-    "docx": "^9.16.0",
+    "docx": "^9.16.2",
     "onnxruntime-web": "1.31.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@gutenye/ocr-models": "^1.4.2",
     "@playwright/test": "^1.65.1",
     "esbuild": "0.28.2",

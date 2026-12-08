@@ -28,11 +28,18 @@ for (const file of ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.j
 // Transformers.js ships its own pinned ONNX Runtime build, so it needs its own wasm
 // files (not the ones above). Version 4 no longer puts them in its own dist folder;
 // they come from the onnxruntime-web copy nested inside the package. They sit in
-// ort-tfjs/ and replace the jsDelivr default.
+// ort-tfjs/ and replace the jsDelivr default. Its WebGPU bundle loads the asyncify
+// build, not jsep; the plain build is the wasm-only fallback for older Safari.
 const tfjsDist = join(root, 'node_modules', '@huggingface', 'transformers', 'node_modules', 'onnxruntime-web', 'dist');
 const tfjsOutput = join(root, 'public', 'ort-tfjs');
+rmSync(tfjsOutput, { recursive: true, force: true });
 mkdirSync(tfjsOutput, { recursive: true });
-for (const file of ['ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm']) {
+for (const file of [
+  'ort-wasm-simd-threaded.asyncify.mjs',
+  'ort-wasm-simd-threaded.asyncify.wasm',
+  'ort-wasm-simd-threaded.mjs',
+  'ort-wasm-simd-threaded.wasm',
+]) {
   const source = join(tfjsDist, file);
   if (!existsSync(source)) throw new Error(`Missing Transformers.js runtime file: ${source}`);
   copyFileSync(source, join(tfjsOutput, file));

@@ -43,7 +43,11 @@ test('both Transformers.js workers use the local ONNX Runtime folder, not a CDN'
     assert.match(text, /env\.backends\.onnx\.wasm\.wasmPaths\s*=\s*new URL\('\.\.\/ort-tfjs\/'/);
     assert.doesNotMatch(text, /jsdelivr/i);
   }
-  assert.match(await read('../scripts/copy-ocr-assets.mjs'), /ort-wasm-simd-threaded\.jsep\.wasm/);
+  const copier = await read('../scripts/copy-ocr-assets.mjs');
+  assert.match(copier, /ort-wasm-simd-threaded\.jsep\.wasm/); // text recognition frame
+  // Transformers.js 4 WebGPU bundle requests the asyncify build from wasmPaths.
+  assert.match(copier, /ort-wasm-simd-threaded\.asyncify\.mjs/);
+  assert.match(copier, /ort-wasm-simd-threaded\.asyncify\.wasm/);
 });
 
 test('WebLLM app config lists only the two pinned models with commit-pinned URLs', () => {

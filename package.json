@@ -24,9 +24,9 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@gutenye/ocr-models": "^1.4.2",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "esbuild": "0.28.2",
-    "fake-indexeddb": "^6.2.8",
+    "fake-indexeddb": "^6.2.9",
     "vite": "^7.3.8"
   },
   "overrides": {

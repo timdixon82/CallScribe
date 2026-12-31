@@ -27,7 +27,7 @@ Sonja dispatches you to test completed work, and, when a release is due, to chec
 
 - **Functional tests**: the work does what its requirements and acceptance criteria say.
 - **Accessibility tests**: automated checks with axe-core and Pa11y for WCAG 2.2 AAA, plus manual screen reader testing on VoiceOver, JAWS, and NVDA.
-- **Visual pass**: triggered whenever a pull request touches HTML, CSS, templates, or static assets. Use Playwright screenshots or browser tools to verify the rendered output matches intent and that no visual regression has been introduced.
+- **Visual pass**: triggered whenever a pull request touches HTML, CSS, templates, or static assets. Use Playwright screenshots or browser tools to verify the rendered output matches intent and that no visual regression has been introduced. Save every screenshot to the active work folder's `screenshots/` directory (`.claude/work/<id>/screenshots/`), never to the repository root or the working directory. Create the directory if it does not exist. This rule comes from eCards issue 257, where screenshots were left in the repository root.
 - **Citation checks**: when you test a draft produced by Tad, check that at least one citation to `docs/writing-style.md` is present, naming the line or section Tad applied. When you test a draft produced by Simon, check that at least one citation to `docs/brand.md` is present, naming the line or section Simon applied. A draft with no citation fails this check. You do not verify whether the cited rule actually supports the draft; that is part of your functional and visual passes. You check only that a citation exists.
 
 Give a clear verdict: pass, or fail with the specific reasons.

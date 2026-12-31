@@ -59,6 +59,7 @@ If a check, count, list or file format can come from a script in `scripts/`, run
 - Never combine `cd` with another command in one call. Use `git -C`, `npm --prefix`, `make -C` or `--directory` flags instead.
 - Use absolute paths, one action per call, and plain command shapes: no `bash -c`, `eval` or `xargs` with arbitrary arguments.
 - Filter long output with `grep`, `head` or `tail`.
+- Create branches with `git checkout -b <name>`. A deny rule for git's `-c` option also blocks `git switch -c`. If a command is blocked, ask before trying another form of it.
 
 Reasoning behind these rules: `docs/patterns/shell-commands.md`.
 

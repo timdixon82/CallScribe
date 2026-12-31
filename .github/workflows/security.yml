@@ -32,13 +32,13 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ~/.cache/pip
-          key: ${{ runner.os }}-semgrep-1.166.0
+          key: ${{ runner.os }}-semgrep-1.188.0
       - name: Semgrep
         # semgrep scan runs locally with the default ruleset and exits non-zero
         # on any finding. semgrep ci requires a SEMGREP_APP_TOKEN and uses
         # cloud-based CI mode; it is not used here to avoid token dependency.
         run: |
-          pip install semgrep==1.166.0
+          pip install semgrep==1.188.0
           semgrep scan --config p/default --error
 
   trivy:
